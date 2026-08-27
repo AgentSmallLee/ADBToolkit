@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13" width="13" height="13">
+  <!-- Antennae -->
+  <line x1="4.5" y1="2.2" x2="3.5" y2="0.5" stroke="#3DDC84" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="8.5" y1="2.2" x2="9.5" y2="0.5" stroke="#3DDC84" stroke-width="0.8" stroke-linecap="round"/>
+  <!-- Head -->
+  <rect x="3" y="2" width="7" height="4" rx="2" fill="#3DDC84"/>
+  <!-- Eyes -->
+  <circle cx="5.2" cy="4" r="0.7" fill="white"/>
+  <circle cx="7.8" cy="4" r="0.7" fill="white"/>
+  <!-- Body -->
+  <rect x="2" y="6.5" width="9" height="4" rx="1" fill="#3DDC84"/>
+  <!-- Left arm -->
+  <rect x="0.5" y="6.5" width="1.5" height="3" rx="0.75" fill="#3DDC84"/>
+  <!-- Right arm -->
+  <rect x="11" y="6.5" width="1.5" height="3" rx="0.75" fill="#3DDC84"/>
+  <!-- Left leg -->
+  <rect x="3.5" y="10.5" width="2" height="2" rx="0.75" fill="#3DDC84"/>
+  <!-- Right leg -->
+  <rect x="7.5" y="10.5" width="2" height="2" rx="0.75" fill="#3DDC84"/>
+</svg>

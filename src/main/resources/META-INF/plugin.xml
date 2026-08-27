@@ -1,0 +1,201 @@
+<idea-plugin>
+    <!-- ===== Plugin identity — NEVER change the id after first publish ===== -->
+    <id>com.lixiaoniu.adbplugintools</id>
+    <name>ADB Plugin Tools</name>
+    <vendor email="contact@lixiaoniu.com" url="https://github.com/lixiaoniu">Li Xiaoniu</vendor>
+
+    <!--
+        Depend on the platform core + Android plugin only.
+        Using org.jetbrains.android (not com.intellij.modules.androidstudio)
+        means the plugin loads in IntelliJ IDEA with the Android plugin too.
+    -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.android</depends>
+
+    <resource-bundle>messages.AdbPluginBundle</resource-bundle>
+
+    <!-- ===== Extensions ===== -->
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- Application-level singleton service: ADB path resolution + command execution -->
+        <applicationService
+            serviceImplementation="com.lixiaoniu.adbplugintools.services.AdbService"/>
+
+        <!-- Bottom tool window — shows command output / logcat stream -->
+        <toolWindow
+            id="ADB Output"
+            anchor="bottom"
+            secondary="false"
+            icon="/icons/adb_tools.svg"
+            factoryClass="com.lixiaoniu.adbplugintools.toolwindow.AdbToolWindowFactory"
+            doNotActivateOnStart="true"/>
+
+        <!-- Balloon notification group -->
+        <notificationGroup
+            id="ADB Plugin Tools"
+            displayType="BALLOON"/>
+
+    </extensions>
+
+    <!-- ===== Actions ===== -->
+    <actions>
+
+        <!--
+            Top-level popup group injected at the end of the Tools menu.
+            All ADB commands live in sub-groups under this group.
+        -->
+        <group
+            id="AdbPluginTools.Menu"
+            text="ADB Tools"
+            description="Common ADB commands at your fingertips"
+            icon="/icons/adb_tools.svg"
+            popup="true">
+
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <!-- ── Devices ── -->
+            <group id="AdbPluginTools.DevicesGroup"
+                   text="Devices"
+                   popup="true">
+
+                <action id="AdbPluginTools.ListDevices"
+                        class="com.lixiaoniu.adbplugintools.actions.device.ListDevicesAction"
+                        text="List Connected Devices"
+                        description="Run adb devices and display the device list"/>
+
+                <action id="AdbPluginTools.ShowCurrentPackage"
+                        class="com.lixiaoniu.adbplugintools.actions.device.ShowCurrentPackageAction"
+                        text="Show Current App Package"
+                        description="Detect and display the foreground app's package name"/>
+
+                <action id="AdbPluginTools.RebootDevice"
+                        class="com.lixiaoniu.adbplugintools.actions.device.RebootDeviceAction"
+                        text="Reboot Device…"
+                        description="Reboot the selected device (normal / recovery / bootloader)"/>
+
+            </group>
+
+            <separator/>
+
+            <!-- ── Application ── -->
+            <group id="AdbPluginTools.AppGroup"
+                   text="Application"
+                   popup="true">
+
+                <action id="AdbPluginTools.InstallApk"
+                        class="com.lixiaoniu.adbplugintools.actions.app.InstallApkAction"
+                        text="Install APK…"
+                        description="Choose an APK file and install it on the selected device"/>
+
+                <action id="AdbPluginTools.UninstallApp"
+                        class="com.lixiaoniu.adbplugintools.actions.app.UninstallAppAction"
+                        text="Uninstall App…"
+                        description="Enter a package name and uninstall it from the selected device"/>
+
+                <action id="AdbPluginTools.ClearAppData"
+                        class="com.lixiaoniu.adbplugintools.actions.app.ClearAppDataAction"
+                        text="Clear App Data…"
+                        description="Run adb shell pm clear &lt;package&gt; on the selected device"/>
+
+                <separator/>
+
+                <action id="AdbPluginTools.InstallCurrentApp"
+                        class="com.lixiaoniu.adbplugintools.actions.app.InstallCurrentAppAction"
+                        text="Reinstall Current App"
+                        description="Auto-detect foreground app → pull APK → adb install -r"/>
+
+                <action id="AdbPluginTools.UninstallCurrentApp"
+                        class="com.lixiaoniu.adbplugintools.actions.app.UninstallCurrentAppAction"
+                        text="Uninstall Current App"
+                        description="Auto-detect foreground app → adb uninstall"/>
+
+                <action id="AdbPluginTools.ClearCurrentAppData"
+                        class="com.lixiaoniu.adbplugintools.actions.app.ClearCurrentAppDataAction"
+                        text="Clear Current App Data"
+                        description="Auto-detect foreground app → adb shell pm clear"/>
+
+            </group>
+
+            <separator/>
+
+            <!-- ── Debugging ── -->
+            <group id="AdbPluginTools.DebugGroup"
+                   text="Debugging"
+                   popup="true">
+
+                <action id="AdbPluginTools.BugReport"
+                        class="com.lixiaoniu.adbplugintools.actions.debug.TakeBugReportAction"
+                        text="Take Bug Report…"
+                        description="Run adb bugreport and save to a file"/>
+
+                <separator/>
+
+                <action id="AdbPluginTools.SetDebugApp"
+                        class="com.lixiaoniu.adbplugintools.actions.debug.SetDebugAppAction"
+                        text="Set Debug App (-w)…"
+                        description="Run adb shell am set-debug-app -w &lt;package&gt; — app waits for debugger on next launch"/>
+
+                <action id="AdbPluginTools.ClearDebugApp"
+                        class="com.lixiaoniu.adbplugintools.actions.debug.ClearDebugAppAction"
+                        text="Clear Debug App"
+                        description="Run adb shell am clear-debug-app — stop waiting for debugger"/>
+
+            </group>
+
+            <separator/>
+
+            <!-- ── Screen Capture ── -->
+            <group id="AdbPluginTools.CaptureGroup"
+                   text="Screen Capture"
+                   popup="true">
+
+                <action id="AdbPluginTools.Screenshot"
+                        class="com.lixiaoniu.adbplugintools.actions.capture.TakeScreenshotAction"
+                        text="Take Screenshot…"
+                        description="Capture screen via adb exec-out screencap and save locally"/>
+
+                <action id="AdbPluginTools.ScreenRecord"
+                        class="com.lixiaoniu.adbplugintools.actions.capture.StartScreenRecordAction"
+                        text="Start Screen Recording…"
+                        description="Record screen via adb shell screenrecord; stop via notification"/>
+
+                <separator/>
+
+                <action id="AdbPluginTools.DumpUi"
+                        class="com.lixiaoniu.adbplugintools.actions.capture.DumpUiAction"
+                        text="Dump UI Hierarchy…"
+                        description="Run uiautomator dump and save the XML to a local file"/>
+
+            </group>
+
+            <separator/>
+
+            <!-- ── Shell & Server ── -->
+            <group id="AdbPluginTools.ShellGroup"
+                   text="Shell &amp; Server"
+                   popup="true">
+
+                <action id="AdbPluginTools.ShowTopActivity"
+                        class="com.lixiaoniu.adbplugintools.actions.shell.ShowTopActivityAction"
+                        text="Show Top Activity"
+                        description="Display the currently focused Activity"/>
+
+                <separator/>
+
+                <action id="AdbPluginTools.KillServer"
+                        class="com.lixiaoniu.adbplugintools.actions.shell.KillAdbServerAction"
+                        text="Kill ADB Server"
+                        description="Run adb kill-server"/>
+
+                <action id="AdbPluginTools.RestartServer"
+                        class="com.lixiaoniu.adbplugintools.actions.shell.RestartAdbServerAction"
+                        text="Restart ADB Server"
+                        description="Run adb kill-server then adb start-server"/>
+
+            </group>
+
+        </group>
+
+    </actions>
+
+</idea-plugin>

@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IntelliJ Platform plugin cache
+.intellijPlatform/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Signing keys / credentials (NEVER commit these)
+*.pem
+*.crt
+chain.crt
+private_key.pem
+
+# Plugin output
+*.zip
+*.hprof
+secrets/
+local.properties
