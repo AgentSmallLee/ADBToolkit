@@ -55,7 +55,7 @@ JetBrains 从 2021 年起要求插件签名。执行以下命令生成自签名�
 openssl genrsa -out private.pem 4096
 
 # 生成证书链（自签名，有效期10年）
-openssl req -newkey rsa:4096 -keyout chain_key.pem -x509 -days 3650 -out chain.pem -subj "/C=CN/ST=Beijing/O=LiXiaoniu/CN=ADB Toolkit"
+openssl req -newkey rsa:4096 -keyout chain_key.pem -x509 -days 3650 -out chain.pem -subj "/C=CN/ST=Beijing/O=SmallLee/CN=ADB Toolkit"
 ```
 
 ---
@@ -81,12 +81,12 @@ export PRIVATE_KEY_PASSWORD=""                  # 私钥密码（无密码则留
 # 1. 完整构建并打包
 ./gradlew buildPlugin
 
-# 产物路径：build/distributions/AdbPluginTools-1.0.0.zip
+# 产物路径：build/distributions/ADBToolkit-1.0.0.zip
 
 # 2. 签名（需要上面的环境变量）
 ./gradlew signPlugin
 
-# 签名后产物：build/distributions/AdbPluginTools-1.0.0-signed.zip
+# 签名后产物：build/distributions/ADBToolkit-1.0.0-signed.zip
 ```
 
 ---
@@ -96,7 +96,7 @@ export PRIVATE_KEY_PASSWORD=""                  # 私钥密码（无密码则留
 ### 方式 A：手动上传（第一次发布必须走这里）
 
 1. 打开 https://plugins.jetbrains.com/manage → **Add new plugin**
-2. 上传 `build/distributions/AdbPluginTools-1.0.0-signed.zip`
+2. 上传 `build/distributions/ADBToolkit-1.0.0-signed.zip`
 3. 填写：
    - **Category**：`Developer Tools`
    - **Tags**：`android`、`adb`、`debugging`

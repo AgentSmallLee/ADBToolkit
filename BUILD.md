@@ -13,7 +13,7 @@
 构建工具为 Gradle 9.5.0、IntelliJ Platform Gradle Plugin 2.20.1、Kotlin 2.4.0。
 首次构建需要下载 Gradle、构建插件和编译依赖。
 
-当前版本的安装包为 `build/distributions/AdbPluginTools-1.0.2.zip`。
+当前版本的安装包为 `build/distributions/ADBToolkit-1.0.0.zip`。
 本地验证只需执行 `buildPlugin`，不需要签名证书、发布 Token 或 `publishPlugin`。
 
 安装步骤：
@@ -38,7 +38,7 @@ PRIVATE_KEY_PASSWORD="" \
 ./gradlew buildPlugin signPlugin
 ```
 
-产物：`build/distributions/AdbPluginTools-<version>-signed.zip`
+产物：`build/distributions/ADBToolkit-<version>-signed.zip`
 
 ---
 

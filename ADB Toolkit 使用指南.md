@@ -4,7 +4,7 @@
 
 **ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
 
-- **插件 ID：** `com.lixiaoniu.adbplugintools`
+- **插件 ID：** `com.smalllee.adbtoolkit`
 - **兼容版本：** Android Studio Jellyfish（2023.3）及更新版本
 - **前提条件：** ADB 可通过 `$ANDROID_HOME/platform-tools/adb` 或系统 `PATH` 访问
 
@@ -23,7 +23,7 @@
 
 ### 方式二：从本地 ZIP 文件安装
 
-1. 获取插件包：`AdbPluginTools-<version>-signed.zip`
+1. 获取插件包：`ADBToolkit-<version>-signed.zip`
 2. 打开 Android Studio
 3. 进入 **Settings → Plugins**
 4. 点击齿轮图标 ⚙ → **Install Plugin from Disk...**
