@@ -30,7 +30,7 @@ class KillAdbServerAction : AnAction("Kill ADB Server", "Run adb kill-server", n
                             NotificationGroupManager.getInstance()
                                 .getNotificationGroup("ADB Plugin Tools")
                                 .createNotification(
-                                    "ADB Toolkit",
+                                    "SmallLee ADB Toolkit",
                                     if (result.success || result.stderr.isBlank())
                                         "ADB server killed."
                                     else

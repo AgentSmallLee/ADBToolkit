@@ -1,12 +1,28 @@
-# ADB Toolkit 使用指南
+# SmallLee ADB Toolkit
 
 ## 插件简介
 
-**ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
+**SmallLee ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
 
 - **插件 ID：** `com.smalllee.adbtoolkit`
-- **兼容版本：** Android Studio Jellyfish（2023.3）及更新版本
-- **前提条件：** ADB 可通过 `$ANDROID_HOME/platform-tools/adb` 或系统 `PATH` 访问
+- **当前工程版本：** `1.0.0`，尚未发布的改动见 [CHANGELOG.md](CHANGELOG.md)
+- **兼容范围：** IntelliJ Platform build `233` 及以上，需要安装 Android 插件；构建配置未设置兼容版本上限，具体 IDE 版本需安装验证
+- **前提条件：** 安装 Android SDK Platform-Tools，打开 IDE 项目；设备已开启 USB 调试并完成授权，或已通过 ADB 连接模拟器/无线设备
+- **项目地址：** https://github.com/AgentSmallLee/ADBToolkit
+
+## 功能总览
+
+所有功能位于 **Tools → SmallLee ADB Toolkit**。
+
+| 菜单 | 功能 |
+|------|------|
+| Devices | 查看设备列表、获取前台应用包名、重启设备 |
+| Application | 安装 APK、卸载应用、清除应用数据，以及对前台应用执行重装/卸载/清除数据 |
+| Debugging | 生成 Bug Report、导出 Logcat、设置/清除等待调试器的应用 |
+| Screen Capture | 截图、录屏、导出 UI 层级 |
+| Shell & Server | 查看顶层 Activity、终止/重启 ADB 服务 |
+
+详细操作见下文，也可查看 [使用指南](SmallLee%20ADB%20Toolkit%20使用指南.md)；构建与发布说明见 [BUILD.md](BUILD.md)。
 
 ---
 
@@ -16,14 +32,12 @@
 
 1. 打开 Android Studio
 2. 进入 **Settings → Plugins → Marketplace**
-3. 搜索 **ADB Toolkit**（新名称随插件市场更新上线后生效）
+3. 搜索 **SmallLee ADB Toolkit**（发布并通过插件市场审核后可搜索）
 4. 点击 **Install**，安装完成后重启 IDE
-
-   ![插件市场安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/hs%20adb%20tools-1776440444107.png)
 
 ### 方式二：从本地 ZIP 文件安装
 
-1. 获取插件包：`ADBToolkit-<version>-signed.zip`
+1. 获取插件包：本地构建产物为 `ADBToolkit-<version>.zip`，签名产物为 `ADBToolkit-<version>-signed.zip`，均可从磁盘安装
 2. 打开 Android Studio
 3. 进入 **Settings → Plugins**
 4. 点击齿轮图标 ⚙ → **Install Plugin from Disk...**
@@ -31,19 +45,37 @@
 6. 重启 IDE 
    ![从本地 ZIP 安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/插件本地安装-1776440642228.png)
 
-安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **ADB Toolkit** 子菜单。
+安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **SmallLee ADB Toolkit** 子菜单。
+
+### 本地构建安装包
+
+在项目根目录执行：
+
+```bash
+./gradlew buildPlugin
+```
+
+默认使用本机的 `/Applications/Android Studio Preview.app`。安装路径不同时指定实际路径：
+
+```bash
+./gradlew buildPlugin -PandroidStudioPath="/Applications/Android Studio.app"
+```
+
+当前版本产物为 `build/distributions/ADBToolkit-1.0.0.zip`，本地安装无需签名或发布 Token。项目使用 Java 17 工具链、Gradle 9.5.0、Kotlin 2.4.0 和 IntelliJ Platform Gradle Plugin 2.20.1。
 
 ---
 
 ## 多设备支持
 
-当连接了多台设备或模拟器时，执行任何需要指定设备的命令都会自动弹出设备选择对话框，选择目标设备后再执行操作。只连接一台设备时会自动跳过选择步骤。
+需要指定设备的命令仅选择 ADB 状态为 `device` 的设备或模拟器；多台可用设备时弹出选择对话框，只有一台时直接使用，没有可用设备时显示提示。`offline` 和 `unauthorized` 的设备不会进入选择列表。
+
+查看设备列表、终止和重启 ADB 服务不需要选择设备。
 
 ---
 
 ## 功能说明
 
-所有命令位于菜单：**Tools → ADB Toolkit**
+所有命令位于菜单：**Tools → SmallLee ADB Toolkit**
 
 ### 一、Devices（设备）
 
@@ -58,7 +90,7 @@
 
 自动检测设备前台应用的包名并显示，点击对话框的 **Copy** 按钮可复制到剪贴板。
 
-- **对应命令：** `adb shell dumpsys activity activities`（解析 `mCurrentFocus`）
+- **对应命令：** `adb shell dumpsys activity activities`（解析 `mCurrentFocus` 或 `mFocusedApp`）
 - **使用场景：** 快速获取当前运行应用的包名，用于后续操作
 
 #### 3. Reboot Device... — 重启设备
@@ -97,10 +129,11 @@
 
 #### 7. Reinstall Current App — 重新安装当前应用
 
-自动检测前台应用 → 从设备拉取 APK → 重新安装。全程无需手动输入包名。
+自动检测前台应用 → 确认重装 → 从设备拉取 APK → 覆盖安装。全程无需手动输入包名。
 
 - **对应命令：** `adb shell pm path <包名>` → `adb pull` → `adb install -r`
-- **使用场景：** 快速重置应用到当前安装状态（保留 APK 版本，清除运行时状态）
+- **使用场景：** 使用设备上当前安装的 APK 重新安装应用；`install -r` 保留已有应用数据，清除数据请使用 **Clear Current App Data**
+- **适用范围：** 当前实现按单个 APK 路径处理，未提供 split APK 的多包重装支持
 
 #### 8. Uninstall Current App — 卸载当前应用
 
@@ -119,7 +152,16 @@
 
 ### 三、Debugging（调试）
 
-#### Export Logcat... — 导出 Logcat 日志
+#### 10. Take Bug Report... — 生成 Bug 报告
+
+弹出保存文件对话框，将设备的完整 Bug 报告保存为 `.zip` 文件。
+
+- **对应命令：** `adb bugreport <保存路径>`
+- **超时时间：** 300 秒
+- **默认文件名：** `bugreport_<时间戳>.zip`
+- **使用场景：** 收集系统日志、设备状态等信息用于问题排查
+
+#### 11. Export Logcat... — 导出 Logcat 日志
 
 选择设备后，在导出弹窗中配置日志范围和保存目录：
 
@@ -135,23 +177,14 @@
 
 这里只导出设备 logcat 缓冲区中仍保留的日志，保留时长取决于缓冲区容量和日志产生速度；已被覆盖的历史日志无法恢复。
 
-#### 10. Take Bug Report... — 生成 Bug 报告
-
-弹出保存文件对话框，将设备的完整 Bug 报告保存为 `.zip` 文件。
-
-- **对应命令：** `adb bugreport <保存路径>`
-- **超时时间：** 300 秒
-- **默认文件名：** `bugreport_<时间戳>.zip`
-- **使用场景：** 收集系统日志、设备状态等信息用于问题排查
-
-#### 11. Set Debug App (-w)... — 设置调试应用
+#### 12. Set Debug App (-w)... — 设置调试应用
 
 设置指定应用在下次启动时暂停并等待调试器连接。会自动检测前台应用包名并预填到输入框中（可手动修改）。
 
 - **对应命令：** `adb shell am set-debug-app -w <包名>`
 - **使用场景：** 调试应用启动阶段的代码，需要在 Application.onCreate() 等早期阶段设断点时
 
-#### 12. Clear Debug App — 清除调试应用设置
+#### 13. Clear Debug App — 清除调试应用设置
 
 清除之前通过 `Set Debug App` 设置的调试标记，设备不再等待调试器。无需确认，直接执行。
 
@@ -161,23 +194,23 @@
 
 ### 四、Screen Capture（屏幕捕获）
 
-#### 13. Take Screenshot... — 截图
+#### 14. Take Screenshot... — 截图
 
 捕获设备当前屏幕并保存为 PNG 文件。
 
 - **对应命令：** `adb exec-out screencap -p`
 - **默认文件名：** `screenshot_<时间戳>.png`
 
-#### 14. Start Screen Recording... — 录屏
+#### 15. Start Screen Recording... — 录屏
 
-开始录制设备屏幕，录制过程中会在 IDE 右下角显示通知气泡，点击 **Stop Recording** 停止录制。
+先选择电脑上的保存路径，再开始录制设备屏幕。录制过程中显示通知气泡，点击 **Stop Recording** 停止录制并将 MP4 拉取到所选路径。即使录制已达到时间上限，也需要点击该按钮完成文件拉取。
 
 - **对应命令：** `adb shell screenrecord /sdcard/adb_screenrecord.mp4`
 - **最长录制时间：** 180 秒
 - **输出格式：** MP4
 - **使用场景：** 录制操作步骤用于 Bug 复现或演示
 
-#### 15. Dump UI Hierarchy... — 导出 UI 层级
+#### 16. Dump UI Hierarchy... — 导出 UI 层级
 
 导出当前屏幕的 UI 控件树，保存为 XML 文件。
 
@@ -189,21 +222,21 @@
 
 ### 五、Shell & Server（Shell 与服务）
 
-#### 16. Show Top Activity — 显示顶层 Activity
+#### 17. Show Top Activity — 显示顶层 Activity
 
 显示当前设备前台的 Activity 名称，结果输出到 **ADB Output** 工具窗口。
 
-- **对应命令：** `adb shell dumpsys activity activities`（提取 `mCurrentFocus`）
+- **对应命令：** `adb shell dumpsys activity activities`（提取 `mCurrentFocus` 或 `mFocusedApp`）
 - **使用场景：** 快速确认当前显示的是哪个 Activity
 
-#### 17. Kill ADB Server — 终止 ADB 服务
+#### 18. Kill ADB Server — 终止 ADB 服务
 
 终止本机的 ADB 服务进程。
 
 - **对应命令：** `adb kill-server`
 - **使用场景：** ADB 连接异常时尝试重置
 
-#### 18. Restart ADB Server — 重启 ADB 服务
+#### 19. Restart ADB Server — 重启 ADB 服务
 
 先终止再启动 ADB 服务。
 
@@ -221,10 +254,21 @@
 ## 常见问题
 
 **Q: 提示找不到 ADB？**
-A: 确保已安装 Android SDK Platform-Tools，并且 `ANDROID_HOME` 环境变量已正确设置，或者 `adb` 命令在系统 `PATH` 中可用。
+
+A: 确保已安装 Android SDK Platform-Tools。插件依次尝试 IDE SDK 配置、`ANDROID_HOME`（未设置时使用 `ANDROID_SDK_ROOT`）、常见本机路径和系统 `PATH`。macOS 默认 SDK 路径为 `~/Library/Android/sdk/platform-tools/adb`；从 Dock 启动 IDE 时，请同时检查 IDE 能否获取到终端中的环境变量。
 
 **Q: 执行命令无反应？**
-A: 检查设备是否已通过 USB/WiFi 连接并启用了 USB 调试。可以先使用 **List Connected Devices** 确认设备状态。
+
+A: 先打开 IDE 项目，再使用 **List Connected Devices** 确认设备状态。若显示 `unauthorized`，请在设备上接受 USB 调试授权；若显示 `offline`，请检查连接，必要时使用 **Restart ADB Server** 后重新连接。
 
 **Q: 安装 APK 超时？**
+
 A: 大型 APK 可能需要较长时间，默认超时为 120 秒。如果持续超时，请检查 USB 连接质量或尝试使用 WiFi ADB。
+
+**Q: 为什么导出的 Logcat 不包含更早的日志？**
+
+A: 导出读取设备当前的 Logcat 缓冲区，已被覆盖的日志无法恢复。“N分钟之内”按设备当前时间和时区计算；手动指定时间也应填写设备本地时间。
+
+**Q: 重装当前应用后，为什么数据还在？**
+
+A: 重装使用 `adb install -r`，会保留应用数据。需要清除登录状态、缓存和数据库时，使用 **Clear Current App Data**。

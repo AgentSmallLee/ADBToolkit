@@ -1,8 +1,8 @@
-# ADB Toolkit 使用指南
+# SmallLee ADB Toolkit 使用指南
 
 ## 插件简介
 
-**ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
+**SmallLee ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
 
 - **插件 ID：** `com.smalllee.adbtoolkit`
 - **兼容版本：** Android Studio Jellyfish（2023.3）及更新版本
@@ -16,7 +16,7 @@
 
 1. 打开 Android Studio
 2. 进入 **Settings → Plugins → Marketplace**
-3. 搜索 **ADB Toolkit**（新名称随插件市场更新上线后生效）
+3. 搜索 **SmallLee ADB Toolkit**（发布并通过插件市场审核后可搜索）
 4. 点击 **Install**，安装完成后重启 IDE
 
    ![插件市场安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/hs%20adb%20tools-1776440444107.png)
@@ -31,7 +31,7 @@
 6. 重启 IDE 
    ![从本地 ZIP 安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/插件本地安装-1776440642228.png)
 
-安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **ADB Toolkit** 子菜单。
+安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **SmallLee ADB Toolkit** 子菜单。
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## 功能说明
 
-所有命令位于菜单：**Tools → ADB Toolkit**
+所有命令位于菜单：**Tools → SmallLee ADB Toolkit**
 
 ### 一、Devices（设备）
 

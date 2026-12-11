@@ -105,7 +105,7 @@ class ExportLogcatAction : AdbBaseAction(
                             NotificationGroupManager.getInstance()
                                 .getNotificationGroup("ADB Plugin Tools")
                                 .createNotification(
-                                    "ADB Toolkit",
+                                    "SmallLee ADB Toolkit",
                                     "Logcat 日志已保存到 ${selected.outputFile.absolutePath}" +
                                         (startTime?.let { "\n起始时间：$it（设备时间）" } ?: ""),
                                     NotificationType.INFORMATION

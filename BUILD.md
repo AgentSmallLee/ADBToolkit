@@ -21,7 +21,7 @@
 1. 打开 Android Studio 的 **Settings → Plugins**。
 2. 点击齿轮菜单中的 **Install Plugin from Disk…**，选择生成的 ZIP。
 3. 按提示重启 IDE。
-4. 连接已开启 USB 调试的设备，打开 **Tools → ADB Toolkit → Debugging → Export Logcat…**。
+4. 连接已开启 USB 调试的设备，打开 **Tools → SmallLee ADB Toolkit → Debugging → Export Logcat…**。
 5. 先选择“全部缓存”验证导出，再用设备日志中的时间验证“指定时间之后”；输入 `04-31 10:00:00.000` 等非法时间验证校验提示。
 
 默认保存到用户主目录，导出成功后可通过通知中的“打开所在目录”查看文件。

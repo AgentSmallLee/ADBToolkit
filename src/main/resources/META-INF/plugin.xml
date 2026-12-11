@@ -1,7 +1,7 @@
 <idea-plugin>
     <!-- ===== Plugin identity — NEVER change the id after first publish ===== -->
     <id>com.smalllee.adbtoolkit</id>
-    <name>ADB Toolkit</name>
+    <name>SmallLee ADB Toolkit</name>
     <vendor url="https://github.com/AgentSmallLee/ADBToolkit">SmallLee</vendor>
 
     <!--
@@ -46,7 +46,7 @@
         -->
         <group
             id="AdbPluginTools.Menu"
-            text="ADB Toolkit"
+            text="SmallLee ADB Toolkit"
             description="Common ADB commands at your fingertips"
             icon="/icons/adb_tools.svg"
             popup="true">

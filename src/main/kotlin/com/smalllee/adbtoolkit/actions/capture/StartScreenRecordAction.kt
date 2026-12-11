@@ -73,7 +73,7 @@ class StartScreenRecordAction : AdbBaseAction(
         ApplicationManager.getApplication().invokeLater {
             NotificationGroupManager.getInstance()
                 .getNotificationGroup("ADB Plugin Tools")
-                .createNotification("ADB Toolkit", "Screen recording started on $deviceSerial", NotificationType.INFORMATION)
+                .createNotification("SmallLee ADB Toolkit", "Screen recording started on $deviceSerial", NotificationType.INFORMATION)
                 .addAction(NotificationAction.createSimple("Stop Recording") {
                     stopRecording(project, adbService)
                 })
@@ -106,7 +106,7 @@ class StartScreenRecordAction : AdbBaseAction(
                 ApplicationManager.getApplication().invokeLater {
                     NotificationGroupManager.getInstance()
                         .getNotificationGroup("ADB Plugin Tools")
-                        .createNotification("ADB Toolkit", "Recording file not found on device ($REMOTE_PATH). The recording may have failed.", NotificationType.ERROR)
+                        .createNotification("SmallLee ADB Toolkit", "Recording file not found on device ($REMOTE_PATH). The recording may have failed.", NotificationType.ERROR)
                         .notify(project)
                 }
                 return@launch
@@ -122,14 +122,14 @@ class StartScreenRecordAction : AdbBaseAction(
                 ApplicationManager.getApplication().invokeLater {
                     NotificationGroupManager.getInstance()
                         .getNotificationGroup("ADB Plugin Tools")
-                        .createNotification("ADB Toolkit", "Screen recording saved to $localPath", NotificationType.INFORMATION)
+                        .createNotification("SmallLee ADB Toolkit", "Screen recording saved to $localPath", NotificationType.INFORMATION)
                         .notify(project)
                 }
             } else {
                 ApplicationManager.getApplication().invokeLater {
                     NotificationGroupManager.getInstance()
                         .getNotificationGroup("ADB Plugin Tools")
-                        .createNotification("ADB Toolkit", "Failed to pull recording: ${pullResult.stderr}", NotificationType.ERROR)
+                        .createNotification("SmallLee ADB Toolkit", "Failed to pull recording: ${pullResult.stderr}", NotificationType.ERROR)
                         .notify(project)
                 }
             }

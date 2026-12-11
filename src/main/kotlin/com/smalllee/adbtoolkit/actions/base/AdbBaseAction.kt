@@ -48,7 +48,7 @@ abstract class AdbBaseAction(
         val adbService = AdbService.getInstance()
 
         ProgressManager.getInstance().run(
-            object : Task.Backgroundable(project, "ADB Toolkit: resolving devices…", false) {
+            object : Task.Backgroundable(project, "SmallLee ADB Toolkit: resolving devices…", false) {
                 override fun run(indicator: ProgressIndicator) {
                     try {
                         runBlocking {
@@ -58,7 +58,7 @@ abstract class AdbBaseAction(
                                     Messages.showWarningDialog(
                                         project,
                                         "No ADB devices connected.\nPlease connect a device or start an emulator.",
-                                        "ADB Toolkit"
+                                        "SmallLee ADB Toolkit"
                                     )
                                 }
 
@@ -113,7 +113,7 @@ abstract class AdbBaseAction(
         ApplicationManager.getApplication().invokeLater {
             NotificationGroupManager.getInstance()
                 .getNotificationGroup("ADB Plugin Tools")
-                .createNotification("ADB Toolkit", message, type)
+                .createNotification("SmallLee ADB Toolkit", message, type)
                 .notify(project)
         }
     }
