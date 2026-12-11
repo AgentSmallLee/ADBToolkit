@@ -56,7 +56,7 @@ class ListDevicesAction : AnAction("List Connected Devices", "Run adb devices an
                             NotificationGroupManager.getInstance()
                                 .getNotificationGroup("ADB Plugin Tools")
                                 .createNotification(
-                                    "ADB Tools",
+                                    "ADB Toolkit",
                                     "Failed to list devices: ${e.message}",
                                     NotificationType.ERROR
                                 )

@@ -1,3 +1,11 @@
+<h2>Unreleased</h2>
+<ul>
+  <li>Rename the plugin and its Tools menu to <b>ADB Toolkit</b>, keeping the existing plugin ID</li>
+  <li>Logcat export adds 5-, 10-, 15-, and 30-minute presets based on the device clock and time zone</li>
+  <li><b>Debugging</b>: Export cached Logcat logs, optionally from a strictly validated start time, to a local directory</li>
+  <li>Logcat export supports cancellation, a 120-second timeout, temporary-file cleanup, and revealing the saved file</li>
+</ul>
+
 <h2>1.0.0</h2>
 <ul>
   <li>Initial release</li>

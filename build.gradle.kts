@@ -2,7 +2,7 @@ import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.1.0"
+    id("org.jetbrains.kotlin.jvm") version "2.4.0"
     id("org.jetbrains.intellij.platform")   // version managed by settings.gradle.kts
 }
 
@@ -14,14 +14,16 @@ kotlin {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+
     intellijPlatform {
         // Use locally installed Android Studio — no network download needed
-        local("/Applications/Android Studio.app")
+        local(providers.gradleProperty("androidStudioPath").getOrElse("/Applications/Android Studio Preview.app"))
 
         bundledPlugin("com.intellij.java")
         bundledPlugin("org.jetbrains.kotlin")
         bundledPlugin("org.jetbrains.plugins.terminal")
-        bundledPlugin("org.jetbrains.android")
+        // Android 插件仅作为 plugin.xml 中的运行时依赖，源码未引用其 API。
 
         testFramework(TestFrameworkType.Platform)
         zipSigner()
@@ -72,6 +74,7 @@ tasks {
         enabled = false
     }
     wrapper {
-        gradleVersion = "8.11"
+        gradleVersion = "9.5.0"
+        networkTimeout = 60_000
     }
 }

@@ -1,8 +1,8 @@
-# HS ADB Tools 使用指南
+# ADB Toolkit 使用指南
 
 ## 插件简介
 
-**HS ADB Tools** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
+**ADB Toolkit** 将常用的 ADB（Android Debug Bridge）命令集成到 Android Studio 的菜单中，无需离开 IDE 即可完成设备管理、应用安装卸载、截图录屏、调试设置等操作。
 
 - **插件 ID：** `com.lixiaoniu.adbplugintools`
 - **兼容版本：** Android Studio Jellyfish（2023.3）及更新版本
@@ -16,10 +16,10 @@
 
 1. 打开 Android Studio
 2. 进入 **Settings → Plugins → Marketplace**
-3. 搜索 **HS ADB Tools**
+3. 搜索 **ADB Toolkit**（新名称随插件市场更新上线后生效）
 4. 点击 **Install**，安装完成后重启 IDE
 
-   ![HS ADB Tools](https://fe-static.hongsong.club/upload/image/2026-4-17/hs%20adb%20tools-1776440444107.png)
+   ![插件市场安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/hs%20adb%20tools-1776440444107.png)
 
 ### 方式二：从本地 ZIP 文件安装
 
@@ -29,9 +29,9 @@
 4. 点击齿轮图标 ⚙ → **Install Plugin from Disk...**
 5. 选择下载好的 `.zip` 文件
 6. 重启 IDE 
-   ![HS ADB Tools](https://fe-static.hongsong.club/upload/image/2026-4-17/插件本地安装-1776440642228.png)
+   ![从本地 ZIP 安装（旧版截图）](https://fe-static.hongsong.club/upload/image/2026-4-17/插件本地安装-1776440642228.png)
 
-安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **ADB Tools** 子菜单。
+安装成功后，顶部菜单栏 **Tools** 菜单末尾会出现 **ADB Toolkit** 子菜单。
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## 功能说明
 
-所有命令位于菜单：**Tools → ADB Tools**
+所有命令位于菜单：**Tools → ADB Toolkit**
 
 ### 一、Devices（设备）
 
@@ -118,6 +118,22 @@
 ---
 
 ### 三、Debugging（调试）
+
+#### Export Logcat... — 导出 Logcat 日志
+
+选择设备后，在导出弹窗中配置日志范围和保存目录：
+
+- **日志范围：** 默认“指定时间之后”，也可选择“全部缓存”。
+- **快捷范围：** 支持“5分钟之内”“10分钟之内”“15分钟之内”“30分钟之内”，以设备当前时间向前推相应分钟数作为起始时间，导出该时间点之后的日志，无需手动输入时间。
+- **起始时间：** 指定时间时必填，严格使用 `MM-dd HH:mm:ss.SSS` 格式，例如 `12-08 10:00:00.000`；同时校验日期和时间是否合法，按设备本地时间填写。
+- **字段显示：** 仅选择“指定时间之后”时显示起始时间输入框，其他范围隐藏该行；切换回来会保留已输入的时间。
+- **对应命令：** `adb -s <设备序列号> logcat -d -v threadtime [-T "<起始时间>"]`，输出直接保存到电脑文件。
+- **默认保存目录：** 当前用户主目录（macOS 为 `/Users/用户名/`），支持选择其他已存在且可写的目录。
+- **文件名：** `logcat_<设备序列号>_<导出时间>_<随机后缀>.log`。
+- **导出过程：** 在后台执行，支持取消，超时时间为 120 秒。成功后可点击通知中的“打开所在目录”。
+- **无匹配日志、失败或取消：** 提示原因并清理临时文件，不生成最终日志文件。
+
+这里只导出设备 logcat 缓冲区中仍保留的日志，保留时长取决于缓冲区容量和日志产生速度；已被覆盖的历史日志无法恢复。
 
 #### 10. Take Bug Report... — 生成 Bug 报告
 

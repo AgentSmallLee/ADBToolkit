@@ -55,7 +55,7 @@ JetBrains 从 2021 年起要求插件签名。执行以下命令生成自签名�
 openssl genrsa -out private.pem 4096
 
 # 生成证书链（自签名，有效期10年）
-openssl req -newkey rsa:4096 -keyout chain_key.pem -x509 -days 3650 -out chain.pem -subj "/C=CN/ST=Beijing/O=LiXiaoniu/CN=ADB Plugin Tools"
+openssl req -newkey rsa:4096 -keyout chain_key.pem -x509 -days 3650 -out chain.pem -subj "/C=CN/ST=Beijing/O=LiXiaoniu/CN=ADB Toolkit"
 ```
 
 ---

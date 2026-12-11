@@ -1,5 +1,5 @@
-**HS ADB Tools** brings the most commonly used ADB (Android Debug Bridge) commands directly into
-Android Studio as a menu under <b>Tools &gt; ADB Tools</b>, so you never need to leave the IDE to run
+**ADB Toolkit** brings the most commonly used ADB (Android Debug Bridge) commands directly into
+Android Studio as a menu under <b>Tools &gt; ADB Toolkit</b>, so you never need to leave the IDE to run
 shell commands.
 
 <h2>Features</h2>

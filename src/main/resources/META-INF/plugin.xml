@@ -1,7 +1,7 @@
 <idea-plugin>
     <!-- ===== Plugin identity — NEVER change the id after first publish ===== -->
     <id>com.lixiaoniu.adbplugintools</id>
-    <name>ADB Plugin Tools</name>
+    <name>ADB Toolkit</name>
     <vendor email="contact@lixiaoniu.com" url="https://github.com/lixiaoniu">Li Xiaoniu</vendor>
 
     <!--
@@ -46,7 +46,7 @@
         -->
         <group
             id="AdbPluginTools.Menu"
-            text="ADB Tools"
+            text="ADB Toolkit"
             description="Common ADB commands at your fingertips"
             icon="/icons/adb_tools.svg"
             popup="true">
@@ -127,6 +127,11 @@
                         class="com.lixiaoniu.adbplugintools.actions.debug.TakeBugReportAction"
                         text="Take Bug Report…"
                         description="Run adb bugreport and save to a file"/>
+
+                <action id="AdbPluginTools.ExportLogcat"
+                        class="com.lixiaoniu.adbplugintools.actions.debug.ExportLogcatAction"
+                        text="Export Logcat…"
+                        description="Export cached Logcat logs, optionally from a specified time"/>
 
                 <separator/>
 

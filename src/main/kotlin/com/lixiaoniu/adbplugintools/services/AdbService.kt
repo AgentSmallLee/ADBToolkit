@@ -152,6 +152,27 @@ class AdbService(private val cs: CoroutineScope) {
         )
     }
 
+    /**
+     * 将 stdout 直接写入文件，stderr 单独读取；检查取消状态并在退出时回收进程。
+     * 调用方负责临时文件的创建、清理和最终重命名。
+     */
+    suspend fun runCommandToFile(
+        vararg args: String,
+        outputFile: File,
+        deviceSerial: String,
+        timeoutSeconds: Long = 120,
+        checkCanceled: () -> Unit = {}
+    ): AdbResult {
+        val cmd = buildList {
+            add(resolveAdbPath())
+            add("-s")
+            add(deviceSerial)
+            addAll(args)
+        }
+        val result = AdbFileCommand.run(cmd, outputFile, timeoutSeconds, checkCanceled)
+        return AdbResult(result.exitCode, "", result.stderr)
+    }
+
     // ─── Binary command execution (for screencap) ────────────────────────────
 
     suspend fun runCommandBinary(

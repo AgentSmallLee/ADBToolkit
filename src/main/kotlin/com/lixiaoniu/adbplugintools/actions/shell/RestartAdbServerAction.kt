@@ -35,7 +35,7 @@ class RestartAdbServerAction : AnAction("Restart ADB Server", "Run adb kill-serv
                             NotificationGroupManager.getInstance()
                                 .getNotificationGroup("ADB Plugin Tools")
                                 .createNotification(
-                                    "ADB Tools",
+                                    "ADB Toolkit",
                                     if (startResult.success || startResult.stderr.isBlank())
                                         "ADB server restarted successfully."
                                     else
